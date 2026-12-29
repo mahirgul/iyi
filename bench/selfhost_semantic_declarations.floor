@@ -665,6 +665,7 @@ src/std/set.iyi 20
 src/std/shared_proc.iyi 9
 src/std/shlex.iyi 19
 src/std/signal.iyi 20
+src/std/slhdsa.iyi 229
 src/std/slice.iyi 81
 # IyiIO's two Windows-only instance variables (see src/iyi/io.iyi@windows above).
 # CI's Windows host (x86-64) measures 83 of 83.
@@ -697,7 +698,7 @@ src/std/uuid.iyi 28
 src/std/weak_ref.iyi 10
 src/std/websocket.iyi 113
 src/std/webtransport.iyi 0
-src/std/x509.iyi 255
+src/std/x509.iyi 268
 src/std/xml.iyi 454
 src/std/xz.iyi 193
 src/std/yaml.iyi 205
