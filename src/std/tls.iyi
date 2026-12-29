@@ -2169,20 +2169,19 @@ pub abstract class TlsConnection
   end
 
   private def send_plain(type : UInt8, content : Array(UInt8), first : Bool) : TlsError?
-    version = first ? 1_u8 : 3_u8
-    record = [type, 3_u8, version] + TlsBytes.u16(content.size) + content
-    put(record)
+    put(plain_records(type, content, first ? 1_u8 : 3_u8))
   end
 
-  # *content* of *type* as plaintext records of at most 2^14 bytes each:
-  # a TLS 1.2 client's flight before its ChangeCipherSpec.
-  private def plain_records(type : UInt8, content : Array(UInt8)) : Array(UInt8)
+  # *content* of *type* as plaintext records of at most 2^14 bytes each, under
+  # the record version 3.*version*: a ClientHello with a large ticket, and a
+  # TLS 1.2 client's flight before its ChangeCipherSpec.
+  private def plain_records(type : UInt8, content : Array(UInt8), version : UInt8 = 3_u8) : Array(UInt8)
     records = [] of UInt8
     at = 0
     while at < content.size
       size = content.size - at
       size = TlsRecords::MAX_PLAINTEXT if size > TlsRecords::MAX_PLAINTEXT
-      records.concat([type, 3_u8, 3_u8] + TlsBytes.u16(size) + content[at, size])
+      records.concat([type, 3_u8, version] + TlsBytes.u16(size) + content[at, size])
       at = at + size
     end
     records
